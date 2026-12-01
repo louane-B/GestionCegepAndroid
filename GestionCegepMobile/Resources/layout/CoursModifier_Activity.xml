@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#ECEFF1"
+    android:fillViewport="true">
+
+	<LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+		android:layout_marginTop="100dp">
+
+		<!-- TITRE -->
+
+		<TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Modifier un cours"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="#1565C0"
+            android:layout_marginBottom="20dp" />
+
+		<!-- CARTE FORMULAIRE -->
+
+		<LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="16dp"
+            android:layout_marginBottom="50dp">
+
+			<TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Informations du cours"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                android:textColor="#263238"
+                android:layout_marginBottom="12dp" />
+
+			<!-- NOM (désactivé) -->
+
+			<EditText
+                android:id="@+id/edtNomModifier"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Nom"
+                android:padding="12dp"
+                android:background="#F5F5F5"
+                android:layout_marginBottom="12dp" 
+				android:enabled="false"/>
+
+			<!-- NO -->
+
+			<EditText
+                android:id="@+id/edtNoModifier"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="No"
+                android:inputType="number"
+                android:padding="12dp"
+                android:background="#F5F5F5"
+                android:layout_marginBottom="12dp" />
+
+			<!-- DESCRIPTION -->
+
+			<EditText
+                android:id="@+id/edtDescriptionModifier"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:hint="Description"
+                android:gravity="top"
+                android:inputType="textMultiLine"
+                android:padding="12dp"
+                android:background="#F5F5F5"
+                android:layout_marginBottom="20dp" />
+
+			<!-- BOUTON -->
+
+			<Button
+                android:id="@+id/btnModifier"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="MODIFIER"
+                android:textStyle="bold"
+                android:textColor="#FFFFFF"
+                android:background="#ffc107"
+                android:padding="14dp" />
+
+		</LinearLayout>
+
+	</LinearLayout>
+
+</ScrollView>

@@ -55,5 +55,26 @@ namespace GestionCegepMobile.Vues
             }
         }
 
+        public override bool OnCreateOptionsMenu(IMenu? menu)
+        {
+            MenuInflater.Inflate(Resource.Menu.CoursDetails_ActivityMenu, menu);
+            return base.OnCreateOptionsMenu(menu);
+        }
+
+        public override bool OnOptionsItemSelected(IMenuItem item)
+        {
+            switch (item.ItemId)
+            {
+                case Resource.Id.Retour:
+                    Finish();
+                    break;
+
+                case Resource.Id.Quitter:
+                    Finish();
+                    break;
+            }
+            return base.OnOptionsItemSelected(item);
+        }
+
     }
 }
