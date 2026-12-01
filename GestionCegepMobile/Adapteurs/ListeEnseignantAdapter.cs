@@ -1,5 +1,4 @@
 ﻿
-
 using Android.Views;
 using GestionCegepMobile.DTOs;
 

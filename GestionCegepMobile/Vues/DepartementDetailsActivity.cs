@@ -62,6 +62,13 @@ namespace GestionCegepMobile.Vues
         {
             switch (item.ItemId)
             {
+                case Resource.Id.Cours:
+                    Intent activiteCours = new Intent(this, typeof(CoursActivity));
+                    activiteCours.PutExtra("paramNomCegep", paramNomCegep);
+                    activiteCours.PutExtra("paramNomDepartement", paramNomDepartement);
+                    StartActivity(activiteCours);
+                    break;
+
                 case Resource.Id.Enseignants:
                     Intent activiteEnseignant = new Intent(this, typeof(EnseignantActivity));
                     activiteEnseignant.PutExtra("paramNomCegep", paramNomCegep);
