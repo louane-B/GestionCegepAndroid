@@ -39,6 +39,28 @@ namespace GestionCegepMobile.Vues
             paramNomDepartement = Intent.GetStringExtra("paramNomDepartement");
 
             listViewCours = FindViewById<ListView>(Resource.Id.listViewCours);
+
+            btnAjouterCours = FindViewById<Button>(Resource.Id.btnAjouter);
+            btnAjouterCours.Click += delegate
+            {
+                if (edtNomCours.Text.Length > 0 && edtNoCours.Text.Length > 0 && edtDescriptionCours.Text.Length > 0)
+                {
+                    try
+                    {
+                        string nom = edtNomCours.Text;
+                        string no = edtNoCours.Text;
+                        CegepControleur.Instance.AjouterCours(paramNomCegep, paramNomDepartement, new CoursDTO(edtNoCours.Text, edtNomCours.Text, edtDescriptionCours.Text));
+                        RafraichirInterfaceDonnes();
+                        DialoguesUtils.AfficherToasts(this, nom + " " + no + " ajouté !!!");
+                    }
+                    catch (Exception ex)
+                    {
+                        DialoguesUtils.AfficherMessageOK(this, "Erreur", ex.Message);
+                    }
+                }
+                else
+                    DialoguesUtils.AfficherMessageOK(this, "Erreur", "Veuiller remplir tous les champs ...");
+            };
         }
 
         protected override void OnResume()

@@ -36,7 +36,7 @@ namespace GestionCegepMobile.Adapteurs
                     context.LayoutInflater.Inflate(
                         Resource.Layout.ListeCoursItem, parent, false));
 
-            view.FindViewById<TextView>(Resource.Id.tvNomCours).Text = listeCours[position].No + " " + listeCours[position].Nom;
+            view.FindViewById<TextView>(Resource.Id.tvNomCours).Text = listeCours[position].Nom + " " + listeCours[position].No;
 
             return view;
         }
