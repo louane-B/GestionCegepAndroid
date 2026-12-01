@@ -1,0 +1,59 @@
+﻿using Android.Content;
+using Android.Views;
+using GestionCegepMobile.Controleurs;
+using GestionCegepMobile.DTOs;
+
+namespace GestionCegepMobile.Vues
+{
+    /// <summary>
+    /// Classe de type Activité pour la gestion d'un Cours.
+    /// </summary>
+    [Activity(Label = "@string/app_name")]
+    public class CoursDetailsActivity : Activity
+    {
+        private string paramNomCegep;
+        private string paramNomDepartement;
+        private string paramNomCours;
+        private CoursDTO cours;
+        private TextView lblNomCours;
+        private TextView lblNoCours;
+        private TextView lblDescriptionCours;
+
+        protected override void OnCreate(Bundle? savedInstanceState)
+        {
+            base.OnCreate(savedInstanceState);
+            SetContentView(Resource.Layout.CoursDetails_Activity);
+
+            lblNomCours = FindViewById<TextView>(Resource.Id.lblNomCoursAfficher);
+            lblNoCours = FindViewById<TextView>(Resource.Id.lblNoCoursAfficher);
+            lblDescriptionCours = FindViewById<TextView>(Resource.Id.lblDescriptionCoursAfficher);
+
+            paramNomCegep = Intent.GetStringExtra("paramNomCegep");
+            paramNomDepartement = Intent.GetStringExtra("paramNomDepartement");
+            paramNomCours = Intent.GetStringExtra("paramNomCours");
+        }
+
+        protected override void OnResume()
+        {
+            base.OnResume();
+            RafraichirInterfaceDonnees();
+        }
+
+        private void RafraichirInterfaceDonnees()
+        {
+            try
+            {
+                cours = CegepControleur.Instance.ObtenirCours(paramNomCegep, paramNomDepartement, new CoursDTO("", paramNomCours, ""));
+
+                lblNomCours.Text = cours.Nom;
+                lblNoCours.Text = cours.No;
+                lblDescriptionCours.Text = cours.Description;
+            }
+            catch (Exception)
+            {
+                Finish();
+            }
+        }
+
+    }
+}

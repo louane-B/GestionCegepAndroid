@@ -39,6 +39,14 @@ namespace GestionCegepMobile.Vues
             paramNomDepartement = Intent.GetStringExtra("paramNomDepartement");
 
             listViewCours = FindViewById<ListView>(Resource.Id.listViewCours);
+            listViewCours.ItemClick += (sender, e) =>
+            {
+                Intent activiteCoursDetails = new Intent(this, typeof(CoursDetailsActivity));
+                activiteCoursDetails.PutExtra("paramNomCegep", paramNomCegep);
+                activiteCoursDetails.PutExtra("paramNomDepartement", paramNomDepartement);
+                activiteCoursDetails.PutExtra("paramNomCours", listeCours[e.Position].Nom);
+                StartActivity(activiteCoursDetails);
+            };
 
             btnAjouterCours = FindViewById<Button>(Resource.Id.btnAjouter);
             btnAjouterCours.Click += delegate
