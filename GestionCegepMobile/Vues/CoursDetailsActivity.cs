@@ -2,6 +2,7 @@
 using Android.Views;
 using GestionCegepMobile.Controleurs;
 using GestionCegepMobile.DTOs;
+using GestionCegepMobile.Utils;
 
 namespace GestionCegepMobile.Vues
 {
@@ -71,6 +72,24 @@ namespace GestionCegepMobile.Vues
                     activiteCoursModifier.PutExtra("paramNomDepartement", paramNomDepartement);
                     activiteCoursModifier.PutExtra("paramNomCours", paramNomCours);
                     StartActivity(activiteCoursModifier);
+                    break;
+
+                case Resource.Id.Supprimer:
+                    try
+                    {
+                        DialoguesUtils.AfficherDialogueQuestionOuiNon(this, "Suppression", "Voulez-vous supprimer le cours ?", (oui) =>
+                        {
+                            if (oui)
+                            {
+                                CegepControleur.Instance.SupprimerCours(paramNomCegep, paramNomDepartement, new CoursDTO("", paramNomCours, ""));
+                                Finish();
+                            }
+                        });
+                    }
+                    catch (Exception ex)
+                    {
+                        DialoguesUtils.AfficherMessageOK(this, "Erreur", ex.Message);
+                    }
                     break;
 
                 case Resource.Id.Retour:
