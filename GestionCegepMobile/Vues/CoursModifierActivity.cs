@@ -1,9 +1,11 @@
 ﻿using Android.Views;
 using GestionCegepMobile.Controleurs;
 using GestionCegepMobile.DTOs;
-using GestionCegepMobile.Modeles;
 using GestionCegepMobile.Utils;
 
+/// <summary>
+/// Namespace pour les classes de type Vue.
+/// </summary>
 namespace GestionCegepMobile.Vues
 {
     /// <summary>
@@ -12,18 +14,50 @@ namespace GestionCegepMobile.Vues
     [Activity(Label = "@string/app_name")]
     public class CoursModifierActivity : Activity
     {
+        /// <summary>
+        /// Attribut représentant le paramètre reçu de l'activité précédente.
+        /// </summary>
         private string paramNomCegep;
+
+        /// <summary>
+        /// Attribut représentant le paramètre reçu de l'activité précédente.
+        /// </summary>
         private string paramNomDepartement;
+
+        /// <summary>
+        /// Attribut représentant le paramètre reçu de l'activité précédente.
+        /// </summary>
         private string paramNomCours;
 
+        /// <summary>
+        /// Attribut représentant le DTO du Cours.
+        /// </summary>
         private CoursDTO cours;
 
+        /// <summary>
+        /// Attribut représentant le champ d'édition du nom du Cours pour la modification d'un Cours. 
+        /// </summary>
         private EditText edtNomCoursModifier;
+
+        /// <summary>
+        /// Attribut représentant le champ d'édition du no du Cours pour la modification d'un Cours. 
+        /// </summary>
         private EditText edtNoCoursModifier;
+
+        /// <summary>
+        /// Attribut représentant le champ d'édition de la description du Cours pour la modification d'un Cours. 
+        /// </summary>
         private EditText edtDescriptionCoursModifier;
 
+        /// <summary>
+        /// Attribut représentant le bouton de modification.
+        /// </summary>
         private Button btnModifierCours;
 
+        /// <summary>
+        /// Méthode de service appelée lors de la création de l'activité.
+        /// </summary>
+        /// <param name="savedInstanceState">État de l'activité.</param>
         protected override void OnCreate(Bundle? savedInstanceState)
         {
             base.OnCreate(savedInstanceState);
