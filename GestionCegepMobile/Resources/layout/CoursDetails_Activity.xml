@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#ECEFF1">
+
+	<LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp"
+		android:layout_marginTop="100dp">
+
+		<!-- TITRE -->
+		<TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Informations du cours"
+            android:textSize="25sp"
+            android:textStyle="bold"
+            android:textColor="#1565C0"
+            android:layout_marginBottom="20dp" />
+
+		<!-- CARTE INFO -->
+		<LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="16dp">
+
+			<!-- NOM -->
+			<LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingVertical="6dp">
+
+				<TextView
+                    android:layout_width="120dp"
+                    android:layout_height="wrap_content"
+                    android:text="Nom :"
+                    android:textStyle="bold"
+                    android:textColor="#37474F" />
+
+				<TextView
+                    android:id="@+id/lblNomCoursAfficher"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="-"
+                    android:textColor="#546E7A" />
+			</LinearLayout>
+
+			<!-- NO -->
+			<LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingVertical="6dp">
+
+				<TextView
+                    android:layout_width="120dp"
+                    android:layout_height="wrap_content"
+                    android:text="No :"
+                    android:textStyle="bold"
+                    android:textColor="#37474F" />
+
+				<TextView
+                    android:id="@+id/lblNoCoursAfficher"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="-"
+                    android:textColor="#546E7A" />
+			</LinearLayout>
+
+			<!-- DESCRIPTION -->
+			<LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:paddingVertical="6dp">
+
+				<TextView
+                    android:layout_width="120dp"
+                    android:layout_height="wrap_content"
+                    android:text="Description :"
+                    android:textStyle="bold"
+                    android:textColor="#37474F" />
+
+				<TextView
+                    android:id="@+id/lblDescriptionCoursAfficher"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="-"
+                    android:textColor="#546E7A" />
+			</LinearLayout>
+
+		</LinearLayout>
+
+	</LinearLayout>
+
+</ScrollView>

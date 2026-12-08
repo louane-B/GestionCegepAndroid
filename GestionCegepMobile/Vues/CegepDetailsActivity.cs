@@ -26,7 +26,14 @@ namespace GestionCegepMobile.Vues
         /// </summary>
         private CegepDTO leCegep;
 
+        /// <summary>
+        /// Attribut représentant le tableau DTO du Departement.
+        /// </summary>
         private DepartementDTO[] listeDepartement;
+
+        /// <summary>
+        /// Adapteur de la liste de Departement.
+        /// </summary>
         private ListeDepartementAdapter adapteurListeDepartement;
 
         /// <summary>
@@ -64,10 +71,29 @@ namespace GestionCegepMobile.Vues
         /// </summary>
         private TextView lblCourrielCegepAfficher;
 
+        /// <summary>
+        /// Attribut représentant la listView des Departement.
+        /// </summary>
         private ListView listViewDepartement;
+
+        /// <summary>
+        /// Attribut représentant le champ d'édition du nom du Departement pour l'ajout d'un Departement.
+        /// </summary>
         private EditText edtNomDepartement;
+
+        /// <summary>
+        /// Attribut représentant le champ d'édition du no du Departement pour l'ajout d'un Departement.
+        /// </summary>
         private EditText edtNoDepartement;
+
+        /// <summary>
+        /// Attribut représentant le champ d'édition de la description d'un Departement pour l'ajout d'un Departement.
+        /// </summary>
         private EditText edtDescriptionDepartement;
+
+        /// <summary>
+        /// Attribut représentant le bouton pour l'ajout d'un Departement.
+        /// </summary>
         private Button btnAjouterDepartement;
 
         /// <summary>
@@ -93,8 +119,10 @@ namespace GestionCegepMobile.Vues
             listViewDepartement.ItemClick += (sender, e) =>
             {
                 Intent activiteDepartementDetails = new Intent(this, typeof(DepartementDetailsActivity));
+                //On initialise les paramètres avant de lancer la nouvelle activité.
                 activiteDepartementDetails.PutExtra("paramNomDepartement", listeDepartement[e.Position].Nom);
                 activiteDepartementDetails.PutExtra("paramNomCegep", paramNomCegep);
+                //On démarre la nouvelle activité.
                 StartActivity(activiteDepartementDetails);
             };
 
@@ -136,7 +164,7 @@ namespace GestionCegepMobile.Vues
         }
 
         /// <summary>
-        /// Méthode permettant de rafraichir les informations du Cégep...
+        /// Méthode permettant de rafraichir les informations du Cégep et du Departement...
         /// </summary>
         private void RafraichirInterfaceDonnees()
         {

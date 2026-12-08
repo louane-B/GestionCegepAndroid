@@ -138,7 +138,7 @@ namespace GestionCegepMobile.Vues
         }
 
         /// <summary>
-        /// Méthode permettant de rafraichir les informations du Cégep...
+        /// Méthode permettant de rafraichir les informations de L'Enseignant...
         /// </summary>
         private void RafraichirInterfaceDonnees()
         {
